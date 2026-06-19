@@ -1,0 +1,61 @@
+/* ==========================================================================
+   1. GLOBAL STYLES (BACKGROUND & BODY)
+   Mengatur dasar tampilan seluruh halaman web seperti font dasar dan warna latar.
+   ========================================================================== */
+body {
+    /* Menggunakan font modern tanpa kaki (sans-serif) agar teks nyaman dibaca */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Warna background utama putih gading hangat, memberikan kesan premium & tidak bikin mata lelah */
+    background-color: #fbfbfa; 
+    /* Warna teks utama menggunakan hitam arang hangat (bukan hitam pekat #000) agar terlihat lebih estetik */
+    color: #1c1b18; 
+    /* Memastikan tinggi body minimal memenuhi 100% tinggi layar monitor/HP */
+    min-height: 100vh;
+    /* Menggunakan sistem Flexbox untuk mempermudah pengaturan tata letak vertikal */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Teks Seleksi (Efek warna yang muncul saat pengguna memblok/menyorot teks di website) */
+::-webkit-selection {
+    background: #dfba5c; /* Warna latar blok diganti menjadi emas pudar */
+    color: #1c1b18;      /* Teks yang diblok tetap berwarna hitam arang */
+}
+::selection {
+    background: #dfba5c; /* Standar untuk browser non-WebKit (seperti Firefox) */
+    color: #1c1b18;
+}
+
+/* ==========================================================================
+   2. HEADER & NAVIGATION (NAVBAR)
+   Mengatur area navigasi atas agar terlihat kontras, mewah, dan serasi.
+   ========================================================================== */
+/* Background Navbar Utama */
+.navbar, nav {
+    background-color: #1c1b18 !important; /* Memaksa warna background menjadi hitam arang eksklusif */
+    border-bottom: 2px solid #b38f1d;    /* Pembatas bawah berupa garis emas tipis sebagai ciri khas toko */
+    padding: 0.8rem 0;                   /* Memberikan jarak vertikal atas-bawah agar navbar tidak terlalu tipis */
+}
+
+/* Logo Toko / Brand */
+.navbar-brand, .brand-logo {
+    color: #e5c046 !important; /* Memaksa warna teks logo menggunakan warna emas berkilau */
+    font-weight: 800;          /* Membuat teks logo menjadi sangat tebal */
+    letter-spacing: 1px;       /* Memberi jarak renggang antar huruf agar terkesan elegan */
+}
+
+/* Tombol Menu/Link Navigasi */
+.nav-link-custom {
+    border: 1px solid transparent; /* Border default transparan agar tidak merusak layout saat di-hover */
+    background: transparent;
+    padding: 0.5rem 1.2rem;       /* Mengatur area sentuh menu (atas-bawah, kiri-kanan) */
+    border-radius: 20px;          /* Membuat sudut menu melengkung halus berbentuk kapsul */
+    font-weight: 600;             /* Ketebalan teks menu semi-bold */
+    color: #c5c2bc !important;    /* Warna teks abu-abu terang agar kontras di atas background hitam */
+    text-decoration: none;        /* Menghilangkan garis bawah bawaan tag link (<a>) */
+    /* Mengatur transisi animasi perubahan warna & border agar gerakannya smooth (halus) saat disentuh */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-block;
+}
+
+/* Efek Interaktif: Saat menu dide

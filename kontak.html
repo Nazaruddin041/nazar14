@@ -1,0 +1,106 @@
+<!-- Menandakan bahwa dokumen ini menggunakan standar HTML5 terbaru -->
+<!DOCTYPE html>
+<!-- Tag pembuka HTML yang mengatur bahwa bahasa utama web ini adalah Bahasa Indonesia (id) -->
+<html lang="id">
+<head>
+    <!-- Mengatur pengodean karakter unicode (UTF-8) agar semua teks/simbol tampil dengan benar -->
+    <meta charset="UTF-8">
+    <!-- Mengatur responsivitas agar tampilan web otomatis menyesuaikan ukuran layar (HP, Tablet, PC) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Judul halaman yang akan muncul di tab browser -->
+    <title>Toko Sepatu - Kontak</title>
+    <!-- Menghubungkan web dengan framework Bootstrap 5 untuk styling layout dan komponen secara instan -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Menghubungkan web dengan Bootstrap Icons agar kita bisa menggunakan library ikon bawaan Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Menghubungkan ke file CSS eksternal buatan sendiri (style.css) untuk kustomisasi desain tambahan -->
+    <link class="sub-link" rel="stylesheet" href="style.css">
+<!-- Tag penutup bagian head (tempat menyimpan metadata dan link resource) -->
+</head>
+<body>
+
+    <!-- Bagian Header/Navigasi atas: menggunakan kelas Bootstrap untuk background putih, border bawah, shadow tipis, dan efek menempel saat di-scroll -->
+    <header class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top shadow-sm">
+        <!-- Wadah (container) agar konten navigasi rapi di tengah dan memiliki padding vertikal -->
+        <div class="container py-2">
+            <!-- Logo atau Nama Toko di sebelah kiri, berformat huruf kapital semua, tebal, dan memiliki jarak antar huruf -->
+            <a class="navbar-brand fw-bold text-uppercase tracking-wider" href="index.html">NAZARUDDIN STORE</a>
+            <!-- Tombol "hamburger menu" yang akan muncul otomatis saat web dibuka di layar HP (responsif) -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <!-- Ikon garis tiga standar untuk tombol hamburger -->
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <!-- Wadah menu navigasi yang bisa menyusut/sembunyi di layar HP dan sejajar di kanan pada layar komputer -->
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <!-- Daftar link navigasi yang tersusun sejajar, di tengah secara vertikal, dan memiliki jarak antar item -->
+                <ul class="navbar-nav align-items-center gap-2 mt-3 mt-lg-0">
+                    <!-- Item menu untuk kembali ke halaman Beranda -->
+                    <li class="nav-item"><a href="index.html" class="nav-link-custom">Beranda</a></li>
+                    <!-- Item menu untuk membuka halaman Produk -->
+                    <li class="nav-item"><a href="produk.html" class="nav-link-custom">Produk</a></li>
+                    <!-- Item menu untuk membuka halaman Tentang Kami -->
+                    <li class="nav-item"><a href="tentang.html" class="nav-link-custom">Tentang</a></li>
+                    <!-- Item menu untuk membuka halaman Keranjang Belanja -->
+                    <li class="nav-item"><a href="keranjang.html" class="nav-link-custom">Keranjang</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Bagian Utama Konten: otomatis mengisi sisa ruang vertikal dan memosisikan isinya tepat di tengah layar -->
+    <main class="container my-5 flex-grow-1 d-flex align-items-center">
+        <!-- Bagian seksi kontak yang membentang lebar penuh dengan padding vertikal -->
+        <section class="w-100 py-4">
+            <!-- Baris dari Bootstrap untuk mengatur grid tata letak halaman -->
+            <div class="row justify-content-center">
+                <!-- Kolom yang berukuran 6 grid (setengah layar komputer), berlatar putih, berbayang, ber-border, dan bersudut melengkung -->
+                <div class="col-md-6 bg-white p-4 p-md-5 rounded border shadow-sm">
+                    <!-- Judul utama form, diposisikan di tengah, teks tebal, dan memiliki jarak bawah -->
+                    <h1 class="text-center mb-4 fw-bold section-title">Data Pengirim</h1>
+                    <!-- Form input: saat diklik 'Kirim', sistem akan membatalkan reload halaman bawaan, memunculkan alert sukses, lalu mengosongkan form kembali -->
+                    <form id="form-pengirim" onsubmit="event.preventDefault(); alert('Terima kasih, pesan Anda berhasil dikirim!'); this.reset();">
+                        <!-- Grup input untuk Nama -->
+                        <div class="mb-3">
+                            <!-- Label petunjuk teks untuk inputan Nama -->
+                            <label for="input-nama" class="form-label fw-semibold">Nama</label>
+                            <!-- Kotak input teks biasa yang wajib diisi (required) oleh pengguna -->
+                            <input type="text" class="form-control" id="input-nama" placeholder="Masukkan nama Anda" required>
+                        </div>
+                        <!-- Grup input untuk Email -->
+                        <div class="mb-3">
+                            <!-- Label petunjuk teks untuk inputan Email -->
+                            <label for="input-email" class="form-label fw-semibold">Email</label>
+                            <!-- Kotak input berformat khusus email (memvalidasi tanda @) dan wajib diisi -->
+                            <input type="email" class="form-control" id="input-email" placeholder="nama@email.com" required>
+                        </div>
+                        <!-- Grup input untuk Pesan -->
+                        <div class="mb-4">
+                            <!-- Label petunjuk teks untuk kotak Pesan -->
+                            <label for="input-pesan" class="form-label fw-semibold">Pesan</label>
+                            <!-- Kotak input teks panjang (textarea) sebanyak 4 baris dan wajib diisi -->
+                            <textarea class="form-control" id="input-pesan" rows="4" placeholder="Tuliskan pesan Anda di sini" required></textarea>
+                        </div>
+                        <!-- Wadah untuk tombol yang memosisikan tombol di tengah -->
+                        <div class="text-center">
+                            <!-- Tombol kirim bertipe 'submit', berwarna gelap, lebar penuh, melengkung penuh (pill), dan berbayang -->
+                            <button type="submit" class="btn btn-dark w-100 py-2 rounded-pill shadow-sm">Kirim Pesan</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bagian Kaki Halaman (Footer): berlatar abu-abu terang, teks di tengah, ber-border atas, dan otomatis berada di paling bawah halaman -->
+    <footer class="bg-light border-top text-center py-4 mt-auto">
+        <!-- Wadah pembungkus konten footer agar posisinya presisi -->
+        <div class="container">
+            <!-- Teks hak cipta (copyright) dengan warna teks agak redup (muted) -->
+            <p class="mb-0 text-muted">&copy; Toko Sepatu. Semua hak dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- Menghubungkan library JavaScript Bootstrap 5 agar fitur interaktif seperti hamburger menu di HP bisa berfungsi -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

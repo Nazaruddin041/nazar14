@@ -1,0 +1,152 @@
+<!-- Mendeklarasikan jenis dokumen sebagai HTML5 agar browser mengenali standar kode modern -->
+<!DOCTYPE html>
+
+<!-- Tag pembuka HTML dengan pengaturan bahasa utama menggunakan Bahasa Indonesia -->
+<html lang="id">
+
+<!-- Bagian head digunakan untuk menyimpan metadata halaman, judul tab, dan file library eksternal -->
+<head>
+
+    <!-- Mengatur encoding karakter ke UTF-8 agar browser bisa membaca semua simbol teks dan emoji dengan aman -->
+    <meta charset="UTF-8">
+
+    <!-- Mengatur viewport agar website tampil responsif, proporsional, dan rapi saat dibuka di berbagai ukuran layar HP/tablet -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Judul halaman utama yang akan muncul di bagian tab browser -->
+    <title>Toko Sepatu - Beranda</title>
+
+    <!-- Memanggil framework CSS Bootstrap 5 melalui CDN untuk mempermudah pembuatan layouting dan grid yang rapi -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Memanggil library ikon resmi milik Bootstrap untuk keperluan simbol visual atau grafis kecil nantinya -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Memanggil file CSS eksternal kustom buatan kita (style.css) yang sudah diatur dengan tema warna emas mewah -->
+    <link rel="stylesheet" href="style.css">
+
+<!-- Penutup dari bagian head halaman -->
+</head> head>
+
+<!-- Bagian utama body untuk menampung seluruh konten visual website yang langsung berinteraksi dengan pengguna -->
+<body>
+
+    <!-- Navigasi atas (Navbar) menggunakan kelas tema gelap (navbar-dark bg-dark) agar menyatu dengan konsep warna emas, nempel di atas saat di-scroll (sticky-top), dan diberi bayangan tipis (shadow-sm) -->
+    <header class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom sticky-top shadow-sm">
+
+        <!-- Kontainer pembungkus konten navbar agar posisi menu tetap sejajar rapi di area tengah halaman -->
+        <div class="container py-2">
+
+            <!-- Logo atau nama brand utama berupa link aktif yang mengarah kembali ke halaman beranda (index.html) -->
+            <a class="navbar-brand fw-bold text-uppercase tracking-wider" href="index.html">NAZARUDDIN STORE</a>
+
+            <!-- Tombol menu hamburger yang akan otomatis muncul menggantikan menu utama hanya saat dibuka di layar HP yang kecil -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                
+                <!-- Garis tiga ikon bawaan Bootstrap yang berada di dalam tombol hamburger HP -->
+                <span class="navbar-toggler-icon"></span>
+
+            <!-- Penutup tombol menu hamburger untuk tampilan mobile -->
+            </button>
+
+            <!-- Kontainer pembungkus daftar menu utama yang akan menciut/masuk ke dalam hamburger menu saat di layar HP -->
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+
+                <!-- Daftar baris menu navigasi yang diposisikan rata kanan menggunakan kelas 'justify-content-end' -->
+                <ul class="navbar-nav align-items-center gap-2 mt-3 mt-lg-0">
+
+                    <!-- Baris menu untuk mengarah ke halaman Beranda. Diberikan kelas 'active' karena ini halaman yang sedang dibuka -->
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link-custom active">Beranda</a>
+                    </li>
+
+                    <!-- Baris menu untuk mengarah ke katalog Produk -->
+                    <li class="nav-item">
+                        <a href="produk.html" class="nav-link-custom">Produk</a>
+                    </li>
+
+                    <!-- Baris menu untuk mengarah ke informasi Tentang Kami -->
+                    <li class="nav-item">
+                        <a href="tentang.html" class="nav-link-custom">Tentang</a>
+                    </li>
+
+                    <!-- Baris menu khusus Keranjang Belanja. Diberikan kelas 'position-relative' agar penempatan badge angka bisa menempel pas di pojok teks -->
+                    <li class="nav-item">
+                        <a href="keranjang.html" class="nav-link-custom position-relative" id="nav-keranjang">
+                            Keranjang
+                            <!-- Badge notifikasi berupa bulatan kecil. Id 'cart-count' dipakai agar Javascript bisa mengubah angkanya secara dinamis -->
+                            <!-- Kelas 'd-none' sengaja dipasang untuk menyembunyikan badge ini secara otomatis jika isi keranjang masih kosong (0) -->
+                            <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">
+                                0
+                            </span>
+                        </a>
+                    </li>
+
+                <!-- Penutup dari daftar baris menu navigasi -->
+                </ul>
+
+            <!-- Penutup kontainer menu navigasi yang bisa menyusut -->
+            </div>
+
+        <!-- Penutup kontainer pembungkus area navbar -->
+        </div>
+
+    <!-- Penutup bagian header navigasi atas website -->
+    </header>
+
+    <!-- Konten utama dari halaman website, ditambahkan kelas 'flex-grow-1' agar otomatis mendorong footer ke bagian paling bawah layar jika konten sedang sedikit -->
+    <main class="container my-5 flex-grow-1 d-flex align-items-center">
+
+        <!-- Banner besar utama (Hero section) dengan teks yang diposisikan rata tengah menggunakan kelas 'text-center' -->
+        <section class="text-center w-100 py-5">
+
+            <!-- Menggunakan struktur baris (row) grid sistem untuk menaruh konten tepat di tengah vertikal dengan batas tinggi minimal tertentu -->
+            <div class="row justify-content-center align-items-center min-vh-50">
+
+                <!-- Kolom pembungkus tulisan yang lebarnya akan mengambil porsi 8 bagian dari total 12 kolom grid Bootstrap pada layar komputer -->
+                <div class="col-md-8">
+
+                    <!-- Judul besar utama halaman (Heading 1) dengan ketebalan maksimal (fw-bold) dan penyesuaian font kustom dari file CSS -->
+                    <h1 class="display-4 fw-bold mb-3 section-title">Langkah Gaya Dimulai di Sini</h1>
+
+                    <!-- Teks pelengkap atau sub-judul deskripsi pendek dengan warna abu-abu kalem (text-muted) -->
+                    <p class="lead text-muted mb-4">Koleksi sepatu terbaru untuk setiap gaya hidup Anda.</p>
+
+                    <!-- Tombol aksi utama (Call to Action) berbentuk kapsul melingkar penuh (rounded-pill). Kelas kustom 'btn-custom-gold' akan memicu warna gradasi emas sesuai file CSS kita -->
+                    <a href="produk.html" class="btn-custom-gold btn btn-lg px-4 py-2 shadow-sm rounded-pill">Lihat Produk Kami</a>
+
+                <!-- Penutup kolom pembungkus konten utama -->
+                </div>
+
+            <!-- Penutup baris grid sistem Bootstrap -->
+            </div>
+
+        <!-- Penutup dari bagian banner utama (Hero section) -->
+        </section>
+
+    <!-- Penutup dari area konten utama halaman -->
+    </main>
+
+    <!-- Bagian kaki halaman (footer) dengan warna latar belakang gelap yang selaras dengan warna navbar atas -->
+    <footer class="text-center py-4 mt-auto">
+
+        <!-- Kontainer pembungkus area teks di dalam kaki halaman -->
+        <div class="container">
+
+            <!-- Teks penanda hak cipta digital (copyright) toko dengan warna teks abu-abu tipis -->
+            <p class="mb-0 text-muted">&copy; 2026 Toko Sepatu. Semua hak dilindungi.</p>
+
+        <!-- Penutup kontainer kaki halaman -->
+        </div>
+
+    <!-- Penutup dari bagian footer website -->
+    </footer>
+
+    <!-- Memanggil library berkas Javascript milik Bootstrap bundle agar fitur interaktif seperti hamburger menu di HP dapat merespon klik pengguna -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Penutup dari tag body halaman -->
+</body>
+
+<!-- Penutup dokumen HTML secara keseluruhan -->
+</html>

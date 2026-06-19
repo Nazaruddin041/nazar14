@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang Belanja - Toko Sepatu</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .card-produk-keranjang img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="bi bi-alexandra me-2"></i>NAZARUDDIN STORE</a>
+            <a href="index.html" class="btn btn-outline-light btn-sm rounded-pill">
+                <i class="bi bi-arrow-left me-1"></i> Kembali Belanja
+            </a>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h2 class="mb-4 fw-bold"><i class="bi bi-cart3 me-2"></i>Keranjang Belanja Anda</h2>
+        
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="card shadow-sm border-0 p-4 mb-3">
+                    <h5 class="fw-bold mb-3">Item yang Dibeli</h5>
+                    <hr>
+                    
+                    <div id="kontainer-produk-keranjang"></div>
+
+                    <div id="keranjang-kosong" class="text-center py-4 d-none">
+                        <i class="bi bi-cart-x text-muted display-1"></i>
+                        <p class="mt-3 text-muted">Keranjang belanja Anda masih kosong.</p>
+                        <a href="index.html" class="btn btn-dark rounded-pill btn-sm">Belanja Sekarang</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card shadow-sm border-0 p-4">
+                    <h5 class="fw-bold mb-3">Ringkasan Belanja</h5>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted" id="label-total-barang">Total Harga (0 Barang)</span>
+                        <span id="ringkasan-subtotal">Rp 0</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Biaya Pengiriman</span>
+                        <span class="text-success fw-bold">Gratis Ongkir</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-4">
+                        <span class="fw-bold fs-5">Total Bayar</span>
+                        <span class="fw-bold fs-5 text-danger" id="ringkasan-total-bayar">Rp 0</span>
+                    </div>
+                    
+                    <button class="btn btn-dark w-100 rounded-pill py-2 fw-bold mb-2" id="btn-checkout">
+                        <i class="bi bi-credit-card me-2"></i>Proses Pembayaran
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <p class="small mb-0">&copy; 2026 Toko Sepatu. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const kontainerProduk = document.getElementById("kontainer-produk-keranjang");
+            const elemenKosong = document.getElementById("keranjang-kosong");
+            const labelTotalBarang = document.getElementById("label-total-barang");
+            const ringkasanSubtotal = document.getElementById("ringkasan-subtotal");
+            const ringkasanTotalBayar = document.getElementById("ringkasan-total-bayar");
+
+            // Ambil daftar barang belanjaan dari localStorage (jika belum ada, buat array kosong)
+            let listKeranjang = localStorage.getItem("cartItems") ? JSON.parse(localStorage.getItem("cartItems")) : [];
+
+            function renderKeranjang() {
+                kontainerProduk.innerHTML = ""; // Bersihkan tampilan lama
+                
+                if (listKeranjang.length === 0) {
+                    elemenKosong.classList.remove("d-none");
+                    labelTotalBarang.textContent = "Total Harga (0 Barang)";
+                    ringkasanSubtotal.textContent = "Rp 0";
+                    ringkasanTotalBayar.textContent = "Rp 0";
+                    return;
+                }
+
+                elemenKosong.classList.add("d-none");
+                let totalHargaSemua = 0;
+                let totalKuantitas = 0;
+
+                listKeranjang.forEach((produk, index) => {
+                    const hargaItem = 450000; // Harga default pas ssuai HTML asli Anda
+                    const totalHargaItem = hargaItem * produk.jumlah;
+                    totalHargaSemua += totalHargaItem;
+                    totalKuantitas += produk.jumlah;
+
+                    // Buat elemen HTML pesanan secara dinamis
+                    const itemHTML = `
+                        <div class="d-flex align-items-center justify-content-between py-3 card-produk-keranjang border-bottom">
+                            <div class="d-flex align-items-center">
+                                <img src="${produk.gambar}" alt="${produk.nama}">
+                                <div class="ms-3">
+                                    <h6 class="fw-bold mb-1">${produk.nama}</h6>
+                                    <p class="small text-muted mb-0">Ukuran: 42</p>
+                                    <span class="text-danger fw-bold">Rp ${hargaItem.toLocaleString('id-ID')}</span>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <div class="input-group input-group-sm me-3" style="width: 100px;">
+                                    <button class="btn btn-outline-secondary btn-kurang" data-index="${index}">-</button>
+                                    <input type="text" class="form-control text-center" value="${produk.jumlah}" readonly>
+                                    <button class="btn btn-outline-secondary btn-tambah" data-index="${index}">+</button>
+                                </div>
+                                <button class="btn btn-link text-muted p-0 btn-hapus" data-index="${index}">
+                                    <i class="bi bi-trash3 text-danger fs-5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    kontainerProduk.insertAdjacentHTML("beforeend", itemHTML);
+                });
+
+                // Update Ringkasan Total Pembayaran
+                labelTotalBarang.textContent = `Total Harga (${totalKuantitas} Barang)`;
+                ringkasanSubtotal.textContent = `Rp ${totalHargaSemua.toLocaleString('id-ID')}`;
+                ringkasanTotalBayar.textContent = `Rp ${totalHargaSemua.toLocaleString('id-ID')}`;
+
+                // Update juga angka badge keranjang di LocalStorage agar sinkron
+                localStorage.setItem("cartCount", totalKuantitas);
+            }
+
+            // Aksi Tombol Tambah Jumlah (+)
+            kontainerProduk.addEventListener("click", function (e) {
+                if (e.target.classList.contains("btn-tambah")) {
+                    const index = e.target.getAttribute("data-index");
+                    listKeranjang[index].jumlah++;
+                    simpanDanRender();
+                }
+            });
+
+            // Aksi Tombol Kurang Jumlah (-)
+            kontainerProduk.addEventListener("click", function (e) {
+                if (e.target.classList.contains("btn-kurang")) {
+                    const index = e.target.getAttribute("data-index");
+                    if (listKeranjang[index].jumlah > 1) {
+                        listKeranjang[index].jumlah--;
+                    } else {
+                        listKeranjang.splice(index, 1); // Jika 0, hapus dari list
+                    }
+                    simpanDanRender();
+                }
+            });
+
+            // Aksi Tombol Hapus Sampah
+            kontainerProduk.addEventListener("click", function (e) {
+                const tombolHapus = e.target.closest(".btn-hapus");
+                if (tombolHapus) {
+                    const index = tombolHapus.getAttribute("data-index");
+                    listKeranjang.splice(index, 1);
+                    simpanDanRender();
+                }
+            });
+
+            function simpanDanRender() {
+                localStorage.setItem("cartItems", JSON.stringify(listKeranjang));
+                renderKeranjang();
+            }
+
+            // Tombol Checkout
+            document.getElementById('btn-checkout').addEventListener('click', function() {
+                if(listKeranjang.length === 0) {
+                    alert('Keranjang Anda masih kosong!');
+                    return;
+                }
+                alert('Terima kasih! Pesanan Anda sedang diproses.');
+                localStorage.removeItem("cartItems");
+                localStorage.setItem("cartCount", 0);
+                window.location.href = "index.html";
+            });
+
+            // Jalankan fungsi tampil data saat awal load halaman
+            renderKeranjang();
+        });
+    </script>
+</body>
+</html>
